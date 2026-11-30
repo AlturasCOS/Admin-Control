@@ -63,10 +63,10 @@ header {
 .login-sub { font-size: 13px; color: var(--muted); margin-bottom: 28px; }
 
 /* FORM CONTROLS */
-.form-group { margin-bottom: 18px; display: flex; flex-direction: column; gap: 6px; text-align: left; }
+.form-group { margin-bottom: 16px; display: flex; flex-direction: column; gap: 6px; text-align: left; }
 .form-group label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.2px; color: var(--accent-light); }
 input, select, textarea {
-  width: 100%; padding: 12px 14px; border-radius: 8px; border: 1px solid var(--border);
+  width: 100%; padding: 11px 14px; border-radius: 8px; border: 1px solid var(--border);
   background: rgba(0,0,0,0.35); color: var(--text); font-size: 13px; outline: none; transition: all .2s;
 }
 input:focus, select:focus, textarea:focus { border-color: var(--accent-light); box-shadow: 0 0 0 3px rgba(120, 168, 255, 0.15); }
@@ -74,18 +74,29 @@ textarea { resize: vertical; min-height: 70px; }
 
 /* BUTTONS */
 .btn {
-  padding: 12px 20px; border-radius: 8px; border: 1px solid var(--accent); font-weight: 700; font-size: 12px;
-  letter-spacing: 1.2px; text-transform: uppercase; cursor: pointer; transition: all .2s;
-  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 11px 18px; border-radius: 8px; border: 1px solid var(--accent); font-weight: 700; font-size: 12px;
+  letter-spacing: 1.1px; text-transform: uppercase; cursor: pointer; transition: all .2s;
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
 }
+.btn:disabled { opacity: 0.45; cursor: not-allowed; }
 .btn-primary { background: var(--accent); color: #fff; }
-.btn-primary:hover { background: var(--accent-light); border-color: var(--accent-light); color: #07101d; box-shadow: 0 10px 25px rgba(47, 111, 209, 0.3); }
+.btn-primary:hover:not(:disabled) { background: var(--accent-light); border-color: var(--accent-light); color: #07101d; box-shadow: 0 10px 25px rgba(47, 111, 209, 0.3); }
 .btn-secondary { background: rgba(255,255,255,0.05); border-color: var(--border); color: var(--muted); }
-.btn-secondary:hover { border-color: var(--accent-light); color: var(--accent-light); background: rgba(47, 111, 209, 0.1); }
+.btn-secondary:hover:not(:disabled) { border-color: var(--accent-light); color: var(--accent-light); background: rgba(47, 111, 209, 0.1); }
+.btn-success { background: rgba(62, 207, 142, 0.15); border-color: rgba(62, 207, 142, 0.35); color: var(--success); }
+.btn-success:hover:not(:disabled) { background: var(--success); color: #05160e; }
 .btn-danger { background: rgba(220,38,38,0.15); border-color: rgba(220,38,38,0.3); color: #f87171; }
-.btn-danger:hover { background: #dc2626; color: #fff; }
+.btn-danger:hover:not(:disabled) { background: #dc2626; color: #fff; }
 .btn-warning { background: var(--warning); border-color: var(--warning); color: #000; font-weight: 800; }
-.btn-sm { padding: 6px 12px; font-size: 11px; }
+.btn-sm { padding: 6px 10px; font-size: 10.5px; letter-spacing: 0.7px; }
+
+/* PILLS */
+.pill {
+  display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;
+}
+.pill-success { background: rgba(62,207,142,0.14); color: var(--success); border: 1px solid rgba(62,207,142,0.3); }
+.pill-warning { background: rgba(245,158,11,0.14); color: var(--warning); border: 1px solid rgba(245,158,11,0.3); }
+.pill-accent { background: rgba(120,168,255,0.14); color: var(--accent-light); border: 1px solid rgba(120,168,255,0.3); }
 
 /* TITLE CARDS & HOVER EXPANSION */
 .dashboard-container { padding: 40px 32px; max-width: 1500px; margin: 0 auto; width: 100%; }
@@ -97,7 +108,7 @@ textarea { resize: vertical; min-height: 70px; }
   overflow: hidden; box-shadow: var(--shadow);
 }
 .title-card:hover:not(.disabled) {
-  transform: scale(1.025); border-color: var(--accent-light);
+  transform: scale(1.02); border-color: var(--accent-light);
   box-shadow: 0 20px 40px rgba(47, 111, 209, 0.22); z-index: 10;
 }
 .title-card.disabled { opacity: 0.45; cursor: not-allowed; }
@@ -110,15 +121,15 @@ textarea { resize: vertical; min-height: 70px; }
 .card-head { display: flex; align-items: center; gap: 16px; margin-bottom: 16px; }
 .card-icon { width: 48px; height: 48px; border-radius: 10px; background: rgba(47, 111, 209, 0.15); border: 1px solid rgba(120, 168, 255, 0.25); color: var(--accent-light); display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0; }
 .card-title { font-family: 'Bebas Neue', sans-serif; font-size: 24px; letter-spacing: 1.5px; color: #fff; }
-.card-desc { font-size: 13px; color: var(--muted); margin-bottom: 22px; line-height: 1.5; }
+.card-desc { font-size: 13px; color: var(--muted); margin-bottom: 20px; line-height: 1.5; }
 
-/* MODALS & ENLARGED CLOSE BUTTON */
+/* MODALS */
 .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.85); backdrop-filter: blur(10px); z-index: 1000; display: none; align-items: center; justify-content: center; padding: 24px; }
 .modal-overlay.open { display: flex; }
-.modal-box { background: var(--card); border: 1px solid var(--border); border-radius: 16px; width: 100%; max-width: 900px; max-height: 90vh; overflow-y: auto; padding: 36px; box-shadow: var(--shadow); position: relative; animation: modalIn 0.25s ease; }
+.modal-box { background: var(--card); border: 1px solid var(--border); border-radius: 16px; width: 100%; max-width: 960px; max-height: 90vh; overflow-y: auto; padding: 34px; box-shadow: var(--shadow); position: relative; animation: modalIn 0.22s ease; }
 @keyframes modalIn { from { opacity:0; transform:scale(0.96); } to { opacity:1; transform:scale(1); } }
 
-.modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; border-bottom: 1px solid var(--border); padding-bottom: 18px; }
+.modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 22px; border-bottom: 1px solid var(--border); padding-bottom: 16px; padding-right: 40px; }
 .modal-close {
   position: absolute; top: 20px; right: 24px; background: transparent; border: none;
   color: var(--muted); font-size: 36px; font-weight: 300; cursor: pointer; transition: color .2s, transform .2s;
@@ -127,18 +138,18 @@ textarea { resize: vertical; min-height: 70px; }
 .modal-close:hover { color: var(--danger); transform: scale(1.15); }
 
 /* FILTERS & TABLES */
-.filter-bar { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 20px; background: var(--surface); padding: 14px; border-radius: 10px; border: 1px solid var(--border); align-items: center; }
+.filter-bar { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 18px; background: var(--surface); padding: 14px; border-radius: 10px; border: 1px solid var(--border); align-items: center; }
 .filter-item { flex: 1; min-width: 140px; }
 
 table { width: 100%; border-collapse: collapse; margin-top: 10px; }
-th, td { border: 1px solid var(--border); padding: 12px 14px; text-align: left; font-size: 12px; }
+th, td { border: 1px solid var(--border); padding: 11px 12px; text-align: left; font-size: 12px; vertical-align: middle; }
 th { background: var(--surface); color: var(--accent-light); font-weight: 700; text-transform: uppercase; letter-spacing: 1px; font-size: 10px; }
 tr:hover { background: rgba(255,255,255,0.02); }
 
 /* CARDS & LIST VIEWS */
-.view-switcher { display: flex; gap: 8px; margin-bottom: 18px; }
-.trucks-card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 18px; }
-.truck-preview-card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; padding: 14px; }
+.view-switcher { display: flex; gap: 8px; margin-bottom: 18px; flex-wrap: wrap; }
+.trucks-card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(245px, 1fr)); gap: 18px; }
+.truck-preview-card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; padding: 14px; display: flex; flex-direction: column; justify-content: space-between; }
 .truck-preview-img { aspect-ratio: 4/3; background: var(--card); border-radius: 6px; overflow: hidden; margin-bottom: 12px; }
 .truck-preview-img img, .truck-preview-img iframe { width: 100%; height: 100%; object-fit: cover; border: none; }
 
@@ -148,6 +159,14 @@ tr:hover { background: rgba(255,255,255,0.02); }
 .crm-tab { padding: 12px 16px; border-radius: 8px; background: transparent; border: 1px solid transparent; color: var(--muted); text-align: left; font-weight: 600; font-size: 13px; cursor: pointer; transition: all .2s; }
 .crm-tab:hover { color: var(--text); background: var(--surface); }
 .crm-tab.active { background: rgba(47,111,209,0.2); border-color: var(--accent); color: var(--accent-light); }
+
+.quota-inline { display: flex; align-items: center; gap: 6px; }
+.quota-inline input { width: 64px; padding: 6px 8px; text-align: center; font-weight: 700; }
+
+@media (max-width: 820px) {
+  .crm-layout { grid-template-columns: 1fr; }
+  .crm-nav { border-right: none; border-bottom: 1px solid var(--border); padding-bottom: 12px; padding-right: 0; flex-direction: row; }
+}
 </style>
 </head>
 <body>
@@ -166,6 +185,7 @@ tr:hover { background: rgba(255,255,255,0.02); }
     </div>
   </a>
   <div class="header-right" id="userNav" style="display:none;">
+    <button class="btn btn-secondary btn-sm" onclick="loadData()">Sync</button>
     <button class="btn btn-secondary btn-sm" onclick="handleLogout()">Logout</button>
   </div>
 </header>
@@ -200,7 +220,7 @@ tr:hover { background: rgba(255,255,255,0.02); }
         <div class="card-icon">📅</div>
         <div>
           <div class="card-title">Schedule Overview & Filters</div>
-          <div class="card-desc">Filter and inspect food truck visits across properties</div>
+          <div class="card-desc">Filter and inspect 2027 food truck visits across properties</div>
         </div>
       </div>
       <div class="filter-bar">
@@ -209,8 +229,6 @@ tr:hover { background: rgba(255,255,255,0.02); }
             <select id="overviewPropFilter" onchange="renderOverviewVisits()">
               <option value="all">All Properties</option>
               <option value="Northcreek">Northcreek</option>
-              <option value="985 Space Center">985 Space Center</option>
-              <option value="1055 Newport">1055 Newport</option>
               <option value="Garden Gateway">Garden Gateway</option>
               <option value="Presidio">Presidio</option>
             </select>
@@ -224,21 +242,21 @@ tr:hover { background: rgba(255,255,255,0.02); }
           </label>
         </div>
         <div class="filter-item">
-          <label class="form-group" style="margin:0;"><span style="font-size:10px; color:var(--muted); font-weight:700;">MONTH RANGE</span>
+          <label class="form-group" style="margin:0;"><span style="font-size:10px; color:var(--muted); font-weight:700;">MONTH</span>
             <input type="month" id="overviewMonthFilter" onchange="renderOverviewVisits()"/>
           </label>
         </div>
       </div>
-      <button class="btn btn-secondary" style="width:100%;" onclick="openModal('calendarModal')">View Interactive Calendar</button>
+      <button class="btn btn-secondary" style="width:100%;" onclick="openOverviewModal()">View Schedule Table</button>
     </div>
 
-    <!-- 2. EDIT & DELETE BOOKINGS CARD -->
+    <!-- 2. EDIT & CANCEL BOOKINGS CARD -->
     <div class="title-card">
       <div class="card-head">
         <div class="card-icon">🛠</div>
         <div>
-          <div class="card-title">Manage Visits (Edit & Delete)</div>
-          <div class="card-desc">View existing bookings in Card or List layout, edit details, or remove visits</div>
+          <div class="card-title">Manage Visits (Edit & Cancel)</div>
+          <div class="card-desc">Edit booking date, property, time window, or cancel visits (syncs with Vendor Portal)</div>
         </div>
       </div>
       <button class="btn btn-primary" style="width:100%;" onclick="openManageVisitsModal()">Open Visit Manager</button>
@@ -250,37 +268,25 @@ tr:hover { background: rgba(255,255,255,0.02); }
         <div class="card-icon">➕</div>
         <div>
           <div class="card-title">Schedule New Visit</div>
-          <div class="card-desc">Book a truck with smart date-conflict and same-week warning checks</div>
+          <div class="card-desc">Book a truck directly onto the 2027 schedule with conflict & quota checks</div>
         </div>
       </div>
-      <button class="btn btn-primary" style="width:100%;" onclick="openModal('addBookingModal')">Add New Visit</button>
+      <button class="btn btn-primary" style="width:100%;" onclick="openAddBookingModal()">Add New Visit</button>
     </div>
 
-    <!-- 4. FOOD TRUCK DIRECTORY CARD -->
+    <!-- 4. FOOD TRUCK DIRECTORY CARD (PIN RESET, QUOTA, MENUS, ADD TRUCK) -->
     <div class="title-card">
       <div class="card-head">
         <div class="card-icon">📋</div>
         <div>
-          <div class="card-title">Food Trucks Directory</div>
-          <div class="card-desc">Manage active & archived vendor list, contact info, and menus</div>
+          <div class="card-title">Food Trucks Directory & PINs</div>
+          <div class="card-desc">Reset vendor PINs, raise annual booking quotas, upload menus, and add/archive trucks</div>
         </div>
       </div>
-      <button class="btn btn-secondary" style="width:100%;" onclick="openModal('truckDirectoryModal')">Manage Directory</button>
+      <button class="btn btn-primary" style="width:100%;" onclick="openDirectoryModal()">Manage Vendors & PINs</button>
     </div>
 
-    <!-- 5. SCHEDULING FORMS (PRESET) -->
-    <div class="title-card disabled">
-      <div class="card-head">
-        <div class="card-icon">📝</div>
-        <div>
-          <div class="card-title">Scheduling Forms</div>
-          <div class="card-desc">Self-service submission portal for vendor schedule requests</div>
-        </div>
-      </div>
-      <button class="btn btn-secondary" style="width:100%; pointer-events:none;">Preset Portal</button>
-    </div>
-
-    <!-- 6. TENANT FEEDBACK & CRM CARD -->
+    <!-- 5. TENANT FEEDBACK & CRM CARD -->
     <div class="title-card">
       <div class="card-head">
         <div class="card-icon">💬</div>
@@ -289,10 +295,10 @@ tr:hover { background: rgba(255,255,255,0.02); }
           <div class="card-desc">Review tenant recommendations, notification requests, and comments</div>
         </div>
       </div>
-      <button class="btn btn-primary" style="width:100%;" onclick="openModal('crmModal')">Open CRM Panel</button>
+      <button class="btn btn-secondary" style="width:100%;" onclick="openCrmModal()">Open CRM Panel</button>
     </div>
 
-    <!-- 7. REPORTS & ANALYTICS (BLANK) -->
+    <!-- 6. REPORTS & ANALYTICS (BLANK) -->
     <div class="title-card disabled">
       <div class="card-head">
         <div class="card-icon">📊</div>
@@ -304,49 +310,36 @@ tr:hover { background: rgba(255,255,255,0.02); }
       <button class="btn btn-secondary" style="width:100%; pointer-events:none;">View Reports</button>
     </div>
 
-    <!-- 8. HELP & DOCUMENTS (BLANK) -->
-    <div class="title-card disabled">
-      <div class="card-head">
-        <div class="card-icon">❓</div>
-        <div>
-          <div class="card-title">Help & Documentation</div>
-          <div class="card-desc">Self-help guides and documentation on operating the control panel</div>
-        </div>
-      </div>
-      <button class="btn btn-secondary" style="width:100%; pointer-events:none;">Open Documentation</button>
-    </div>
-
   </div>
 </div>
 
 <!-- ================= MODALS ================= -->
 
-<!-- MODAL 1: CALENDAR VIEW -->
+<!-- MODAL 1: OVERVIEW SCHEDULE -->
 <div class="modal-overlay" id="calendarModal">
   <div class="modal-box">
     <button class="modal-close" onclick="closeModal('calendarModal')">&times;</button>
     <div class="modal-header">
-      <div class="card-title">Interactive Schedule Calendar</div>
+      <div class="card-title">2027 Schedule Overview</div>
     </div>
-    <div id="overviewVisitsTableWrap">
-      <table>
-        <thead>
-          <tr>
-            <th>Date</th>
-            <th>Food Truck</th>
-            <th>Property</th>
-            <th>Time Frame</th>
-          </tr>
-        </thead>
-        <tbody id="overviewVisitsBody"></tbody>
-      </table>
-    </div>
+    <table>
+      <thead>
+        <tr>
+          <th>Date</th>
+          <th>Food Truck</th>
+          <th>Property</th>
+          <th>Time Frame</th>
+          <th>Type</th>
+        </tr>
+      </thead>
+      <tbody id="overviewVisitsBody"></tbody>
+    </table>
   </div>
 </div>
 
-<!-- MODAL 2: MANAGE VISITS (CARD/LIST VIEW) -->
+<!-- MODAL 2: MANAGE VISITS (CARD/LIST VIEW + EDIT) -->
 <div class="modal-overlay" id="manageVisitsModal">
-  <div class="modal-box" style="max-width:1000px;">
+  <div class="modal-box" style="max-width:1060px;">
     <button class="modal-close" onclick="closeModal('manageVisitsModal')">&times;</button>
     <div class="modal-header">
       <div class="card-title">Manage Food Truck Visits</div>
@@ -358,8 +351,6 @@ tr:hover { background: rgba(255,255,255,0.02); }
         <select id="managePropFilter" onchange="renderManageVisits()">
           <option value="all">All Properties</option>
           <option value="Northcreek">Northcreek</option>
-          <option value="985 Space Center">985 Space Center</option>
-          <option value="1055 Newport">1055 Newport</option>
           <option value="Garden Gateway">Garden Gateway</option>
           <option value="Presidio">Presidio</option>
         </select>
@@ -372,7 +363,7 @@ tr:hover { background: rgba(255,255,255,0.02); }
     </div>
 
     <div class="view-switcher">
-      <button class="btn btn-secondary btn-sm" id="btnCardView" onclick="switchManageView('card')">🃏 Card View</button>
+      <button class="btn btn-primary btn-sm" id="btnCardView" onclick="switchManageView('card')">🃏 Card View</button>
       <button class="btn btn-secondary btn-sm" id="btnListView" onclick="switchManageView('list')">📋 List View</button>
     </div>
 
@@ -394,6 +385,51 @@ tr:hover { background: rgba(255,255,255,0.02); }
   </div>
 </div>
 
+<!-- MODAL 2B: EDIT EXISTING VISIT -->
+<div class="modal-overlay" id="editBookingModal" style="z-index:1100;">
+  <div class="modal-box" style="max-width:500px;">
+    <button class="modal-close" onclick="closeModal('editBookingModal')">&times;</button>
+    <div class="modal-header">
+      <div class="card-title">Edit Scheduled Visit</div>
+    </div>
+    <input type="hidden" id="editBookingId"/>
+    <div class="form-group">
+      <label>Food Truck</label>
+      <input type="text" id="editTruckName" disabled style="opacity:0.7;"/>
+    </div>
+    <div class="form-group">
+      <label>Property *</label>
+      <select id="editPropSelect">
+        <option value="Northcreek">Northcreek</option>
+        <option value="Garden Gateway">Garden Gateway</option>
+        <option value="Presidio">Presidio</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Visit Date *</label>
+      <input type="date" id="editDateInput"/>
+    </div>
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+      <div class="form-group">
+        <label>Start Time *</label>
+        <select id="editStartTime"></select>
+      </div>
+      <div class="form-group">
+        <label>End Time *</label>
+        <select id="editEndTime"></select>
+      </div>
+    </div>
+    <div class="form-group" style="flex-direction:row; align-items:center; gap:10px;">
+      <input type="checkbox" id="editIsException" style="width:auto;"/>
+      <label for="editIsException" style="margin:0; cursor:pointer;">Exception visit (do not count toward annual quota)</label>
+    </div>
+    <div style="display:flex; gap:10px; margin-top:10px;">
+      <button class="btn btn-secondary" style="flex:1;" onclick="closeModal('editBookingModal')">Close</button>
+      <button class="btn btn-primary" style="flex:2;" onclick="saveEditedBooking()">Save Changes</button>
+    </div>
+  </div>
+</div>
+
 <!-- MODAL 3: ADD NEW BOOKING -->
 <div class="modal-overlay" id="addBookingModal">
   <div class="modal-box" style="max-width:520px;">
@@ -401,7 +437,7 @@ tr:hover { background: rgba(255,255,255,0.02); }
     <div class="modal-header">
       <div class="card-title">Schedule New Visit</div>
     </div>
-    
+
     <div class="form-group">
       <label>Food Truck *</label>
       <select id="addTruckSelect"></select>
@@ -410,24 +446,32 @@ tr:hover { background: rgba(255,255,255,0.02); }
       <label>Property *</label>
       <select id="addPropSelect">
         <option value="Northcreek">Northcreek</option>
-        <option value="985 Space Center">985 Space Center</option>
-        <option value="1055 Newport">1055 Newport</option>
         <option value="Garden Gateway">Garden Gateway</option>
         <option value="Presidio">Presidio</option>
       </select>
     </div>
     <div class="form-group">
-      <label>Preferred Date *</label>
-      <input type="date" id="addDateInput"/>
+      <label>Visit Date *</label>
+      <input type="date" id="addDateInput" min="2027-01-01" max="2027-12-31"/>
     </div>
-    <div class="form-group">
-      <label>Time Frame *</label>
-      <input type="text" id="addTimeInput" placeholder="11:00 AM - 2:00 PM"/>
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+      <div class="form-group">
+        <label>Start Time *</label>
+        <select id="addStartTime"></select>
+      </div>
+      <div class="form-group">
+        <label>End Time *</label>
+        <select id="addEndTime"></select>
+      </div>
+    </div>
+    <div class="form-group" style="flex-direction:row; align-items:center; gap:10px;">
+      <input type="checkbox" id="addIsException" style="width:auto;"/>
+      <label for="addIsException" style="margin:0; cursor:pointer;">Exception booking (bypass weekly/monthly & quota caps)</label>
     </div>
 
     <!-- WARNING BANNER -->
     <div id="weeklyWarningBox" style="display:none; margin-bottom:16px; padding:14px; background:rgba(245,158,11,0.15); border:1px solid var(--warning); border-radius:8px; font-size:12px; color:#fbbf24;">
-      <strong>⚠️ Weekly Schedule Alert:</strong>
+      <strong>⚠️ Cadence Schedule Alert:</strong>
       <div id="weeklyWarningText" style="margin-top:4px;"></div>
     </div>
 
@@ -435,34 +479,71 @@ tr:hover { background: rgba(255,255,255,0.02); }
   </div>
 </div>
 
-<!-- MODAL 4: FOOD TRUCK DIRECTORY -->
+<!-- MODAL 4: FOOD TRUCK DIRECTORY (PIN RESET, QUOTA, MENU UPLOAD, ADD TRUCK) -->
 <div class="modal-overlay" id="truckDirectoryModal">
-  <div class="modal-box" style="max-width:920px;">
+  <div class="modal-box" style="max-width:1120px;">
     <button class="modal-close" onclick="closeModal('truckDirectoryModal')">&times;</button>
     <div class="modal-header">
-      <div class="card-title">Food Trucks Directory</div>
+      <div class="card-title">Food Trucks Directory & PIN Controls</div>
     </div>
 
-    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:18px;">
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:18px;">
       <div class="view-switcher" style="margin:0;">
-        <button class="btn btn-secondary btn-sm" id="btnActiveTrucks" onclick="switchDirectoryTab('active')">Active Trucks</button>
+        <button class="btn btn-primary btn-sm" id="btnActiveTrucks" onclick="switchDirectoryTab('active')">Active Trucks</button>
         <button class="btn btn-secondary btn-sm" id="btnArchivedTrucks" onclick="switchDirectoryTab('archive')">Archive List</button>
       </div>
-      <button class="btn btn-primary btn-sm" onclick="openAddDirectoryTruckModal()">+ Add New Food Truck</button>
+      <button class="btn btn-primary btn-sm" onclick="openAddTruckModal()">+ Add New Food Truck</button>
     </div>
+
+    <!-- Hidden file input used when uploading/replacing an existing truck's menu -->
+    <input type="file" id="directoryMenuFileInput" accept=".pdf,.png,.jpg,.jpeg,.webp,application/pdf,image/*" style="display:none;" onchange="handleDirectoryMenuSelected(event)"/>
 
     <table>
       <thead>
         <tr>
-          <th>Food Truck Name</th>
-          <th>Contact Email</th>
-          <th>Phone</th>
-          <th>Menu File</th>
+          <th>Food Truck & Contact</th>
+          <th>2027 Bookings / Quota</th>
+          <th>Vendor PIN</th>
+          <th>Menu</th>
           <th>Actions</th>
         </tr>
       </thead>
       <tbody id="directoryTbody"></tbody>
     </table>
+  </div>
+</div>
+
+<!-- MODAL 4B: ADD NEW FOOD TRUCK -->
+<div class="modal-overlay" id="addTruckModal" style="z-index:1100;">
+  <div class="modal-box" style="max-width:500px;">
+    <button class="modal-close" onclick="closeModal('addTruckModal')">&times;</button>
+    <div class="modal-header">
+      <div class="card-title">Add New Food Truck</div>
+    </div>
+    <div class="form-group">
+      <label>Food Truck Name *</label>
+      <input type="text" id="newTruckName" placeholder="e.g. Mile High Tacos"/>
+    </div>
+    <div class="form-group">
+      <label>Contact Email</label>
+      <input type="email" id="newTruckEmail" placeholder="vendor@example.com"/>
+    </div>
+    <div class="form-group">
+      <label>Phone Number</label>
+      <input type="tel" id="newTruckPhone" placeholder="(719) 555-0199"/>
+    </div>
+    <div class="form-group">
+      <label>2027 Annual Booking Limit *</label>
+      <input type="number" id="newTruckQuota" min="1" max="52" value="5"/>
+    </div>
+    <div class="form-group">
+      <label>Upload Menu (PDF, JPG, PNG, WebP)</label>
+      <input type="file" id="newTruckMenuFile" accept=".pdf,.png,.jpg,.jpeg,.webp,application/pdf,image/*"/>
+    </div>
+    <p style="font-size:12px; color:var(--muted); margin-bottom:16px;">
+      PIN starts unset so the vendor can choose their own 4–8 digit PIN on first login.
+    </p>
+    <button class="btn btn-primary" style="width:100%;" id="saveNewTruckBtn" onclick="saveNewDirectoryTruck()">Save Food Truck</button>
   </div>
 </div>
 
@@ -482,7 +563,6 @@ tr:hover { background: rgba(255,255,255,0.02); }
       </div>
 
       <div>
-        <!-- RECS TAB -->
         <div id="crmRecsPanel">
           <table>
             <thead>
@@ -499,7 +579,6 @@ tr:hover { background: rgba(255,255,255,0.02); }
           </table>
         </div>
 
-        <!-- NOTIFS TAB -->
         <div id="crmNotifsPanel" style="display:none;">
           <table>
             <thead>
@@ -520,16 +599,37 @@ tr:hover { background: rgba(255,255,255,0.02); }
 </div>
 
 <script>
-// SUPABASE CREDENTIALS
+// SUPABASE CREDENTIALS (Aligned with Vendor Booking Portal)
 const SUPABASE_URL = 'https://xgnhzvjacultlyvioifw.supabase.co';
-const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inhnbmh6dmphY3VsdGx5dmlvaWZ3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTE4MTk1NTMsImV4cCI6MjEwNzM5NTU1M30.jddLUkGKhXXEqjeUsZAONYPsEBYsY6nMqgPpNKnWcEI';
-const sb = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+const SUPABASE_KEY = 'sb_publishable_CpkdMtm0owtLurU3Rr5KJw_vB1e7MtN';
+const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+const MENU_BUCKET = 'truck-menus';
+const TIME_OPTIONS = Array.from({ length: 23 }, (_, index) => {
+  const totalMinutes = 8 * 60 + index * 30;
+  const hours24 = Math.floor(totalMinutes / 60);
+  const minutes = totalMinutes % 60;
+  const meridiem = hours24 >= 12 ? 'PM' : 'AM';
+  const hours12 = hours24 % 12 || 12;
+  return `${hours12}:${String(minutes).padStart(2, '0')} ${meridiem}`;
+});
 
 let allBookings = [];
 let allTrucks = [];
 let directoryTab = 'active';
 let manageView = 'card';
 let bypassWeeklyWarning = false;
+let pendingMenuUploadTruckId = null;
+
+// Populate time dropdowns on load
+function populateTimeDropdowns() {
+  ['addStartTime', 'addEndTime', 'editStartTime', 'editEndTime'].forEach((id) => {
+    const sel = document.getElementById(id);
+    sel.innerHTML = TIME_OPTIONS.map(t => `<option value="${t}">${t}</option>`).join('');
+  });
+  document.getElementById('addStartTime').value = '11:00 AM';
+  document.getElementById('addEndTime').value = '2:00 PM';
+}
 
 // AUTHENTICATION
 async function handleLogin() {
@@ -547,7 +647,7 @@ async function handleLogin() {
   loginBtn.disabled = true;
 
   try {
-    const { data, error } = await sb.auth.signInWithPassword({ email, password });
+    const { error } = await sb.auth.signInWithPassword({ email, password });
     if (error) {
       statusDiv.textContent = 'Login failed: ' + error.message;
     } else {
@@ -572,7 +672,7 @@ async function checkUser() {
     document.getElementById('loginSection').style.display = 'none';
     document.getElementById('userNav').style.display = 'flex';
     document.getElementById('dashboardSection').style.display = 'block';
-    loadData();
+    await loadData();
   } else {
     document.getElementById('loginSection').style.display = 'flex';
     document.getElementById('userNav').style.display = 'none';
@@ -582,15 +682,25 @@ async function checkUser() {
 
 async function loadData() {
   const [bRes, tRes] = await Promise.all([
-    sb.from('bookings').select('*').order('visit_date', { ascending: true }),
-    sb.from('food_trucks').select('*').order('name', { ascending: true })
+    sb.from('bookings')
+      .select('*')
+      .neq('status', 'canceled')
+      .order('booking_date', { ascending: true }),
+    sb.from('food_trucks')
+      .select('*')
+      .order('name', { ascending: true })
   ]);
-  
+
+  if (bRes.error) console.error('Bookings fetch error:', bRes.error);
+  if (tRes.error) console.error('Trucks fetch error:', tRes.error);
+
   allBookings = bRes.data || [];
   allTrucks = tRes.data || [];
 
   populateTruckDropdowns();
   renderOverviewVisits();
+  if (document.getElementById('manageVisitsModal').classList.contains('open')) renderManageVisits();
+  if (document.getElementById('truckDirectoryModal').classList.contains('open')) renderDirectory();
 }
 
 function populateTruckDropdowns() {
@@ -604,9 +714,9 @@ function populateTruckDropdowns() {
   addSelect.innerHTML = '';
 
   activeTrucks.forEach(t => {
-    overviewSelect.insertAdjacentHTML('beforeend', `<option value="${t.name}">${t.name}</option>`);
-    manageSelect.insertAdjacentHTML('beforeend', `<option value="${t.name}">${t.name}</option>`);
-    addSelect.insertAdjacentHTML('beforeend', `<option value="${t.name}">${t.name}</option>`);
+    overviewSelect.insertAdjacentHTML('beforeend', `<option value="${escapeHtml(t.name)}">${escapeHtml(t.name)}</option>`);
+    manageSelect.insertAdjacentHTML('beforeend', `<option value="${escapeHtml(t.name)}">${escapeHtml(t.name)}</option>`);
+    addSelect.insertAdjacentHTML('beforeend', `<option value="${t.id}">${escapeHtml(t.name)}</option>`);
   });
 }
 
@@ -614,7 +724,12 @@ function populateTruckDropdowns() {
 function openModal(id) { document.getElementById(id).classList.add('open'); }
 function closeModal(id) { document.getElementById(id).classList.remove('open'); }
 
-// OVERVIEW CALENDAR
+// OVERVIEW SCHEDULE
+function openOverviewModal() {
+  renderOverviewVisits();
+  openModal('calendarModal');
+}
+
 function renderOverviewVisits() {
   const p = document.getElementById('overviewPropFilter').value;
   const t = document.getElementById('overviewTruckFilter').value;
@@ -623,26 +738,27 @@ function renderOverviewVisits() {
   const filtered = allBookings.filter(b => {
     const propMatch = p === 'all' || b.property_name === p;
     const truckMatch = t === 'all' || b.truck_name === t;
-    const monthMatch = !m || (b.visit_date && b.visit_date.startsWith(m));
+    const monthMatch = !m || (b.booking_date && b.booking_date.startsWith(m));
     return propMatch && truckMatch && monthMatch;
   });
 
   const tbody = document.getElementById('overviewVisitsBody');
   if (!filtered.length) {
-    tbody.innerHTML = '<tr><td colspan="4" style="text-align:center; color:var(--muted);">No visits match selected filters.</td></tr>';
+    tbody.innerHTML = '<tr><td colspan="5" style="text-align:center; color:var(--muted);">No visits match selected filters.</td></tr>';
     return;
   }
   tbody.innerHTML = filtered.map(b => `
     <tr>
-      <td><strong>${b.visit_date}</strong></td>
-      <td>${b.truck_name}</td>
-      <td>${b.property_name}</td>
-      <td>${b.time_slot || 'TBD'}</td>
+      <td><strong>${b.booking_date}</strong></td>
+      <td>${escapeHtml(b.truck_name)}</td>
+      <td>${escapeHtml(b.property_name)}</td>
+      <td>${b.start_time || ''} – ${b.end_time || ''}</td>
+      <td>${b.is_exception ? '<span class="pill pill-warning">Exception</span>' : '<span class="pill pill-accent">Standard</span>'}</td>
     </tr>
   `).join('');
 }
 
-// MANAGE VISITS
+// MANAGE VISITS (CARD / LIST + EDIT + CANCEL)
 function openManageVisitsModal() {
   renderManageVisits();
   openModal('manageVisitsModal');
@@ -650,9 +766,16 @@ function openManageVisitsModal() {
 
 function switchManageView(v) {
   manageView = v;
+  document.getElementById('btnCardView').className = `btn btn-sm ${v === 'card' ? 'btn-primary' : 'btn-secondary'}`;
+  document.getElementById('btnListView').className = `btn btn-sm ${v === 'list' ? 'btn-primary' : 'btn-secondary'}`;
   document.getElementById('manageCardViewContainer').style.display = v === 'card' ? 'grid' : 'none';
   document.getElementById('manageListViewContainer').style.display = v === 'list' ? 'block' : 'none';
   renderManageVisits();
+}
+
+function getTruckMenuUrl(booking) {
+  const truck = allTrucks.find(t => t.id === booking.truck_id || t.name.toLowerCase() === booking.truck_name.toLowerCase());
+  return truck?.menu_url || '';
 }
 
 function renderManageVisits() {
@@ -661,7 +784,7 @@ function renderManageVisits() {
   const t = document.getElementById('manageTruckFilter').value;
 
   const filtered = allBookings.filter(b => {
-    const dateMatch = !d || b.visit_date === d;
+    const dateMatch = !d || b.booking_date === d;
     const propMatch = p === 'all' || b.property_name === p;
     const truckMatch = t === 'all' || b.truck_name === t;
     return dateMatch && propMatch && truckMatch;
@@ -670,21 +793,27 @@ function renderManageVisits() {
   if (manageView === 'card') {
     const container = document.getElementById('manageCardViewContainer');
     if (!filtered.length) {
-      container.innerHTML = '<div style="color:var(--muted); text-align:center; grid-column:1/-1;">No visits found.</div>';
+      container.innerHTML = '<div style="color:var(--muted); text-align:center; grid-column:1/-1; padding:24px;">No scheduled visits found.</div>';
       return;
     }
     container.innerHTML = filtered.map(b => {
-      const isPdf = b.menu_url && b.menu_url.toLowerCase().includes('.pdf');
+      const menuUrl = getTruckMenuUrl(b);
+      const isPdf = menuUrl && menuUrl.toLowerCase().includes('.pdf');
       return `
         <div class="truck-preview-card">
-          <div class="truck-preview-img">
-            ${b.menu_url ? (isPdf ? `<iframe src="${b.menu_url}"></iframe>` : `<img src="${b.menu_url}"/>`) : '<div style="padding:20px; text-align:center; color:var(--muted);">No Menu Attached</div>'}
+          <div>
+            <div class="truck-preview-img">
+              ${menuUrl
+                ? (isPdf ? `<iframe src="${menuUrl}"></iframe>` : `<img src="${menuUrl}" alt="Menu"/>`)
+                : '<div style="height:100%; display:flex; align-items:center; justify-content:center; color:var(--muted); font-size:12px;">No Menu Uploaded</div>'}
+            </div>
+            <div style="font-weight:700; font-size:15px; color:#fff;">${escapeHtml(b.truck_name)}</div>
+            <div style="font-size:12px; color:var(--accent-light); font-weight:600;">${escapeHtml(b.property_name)} ${b.is_exception ? '(Exception)' : ''}</div>
+            <div style="font-size:12px; color:var(--muted); margin-top:4px;">${b.booking_date} · ${b.start_time} – ${b.end_time}</div>
           </div>
-          <div style="font-weight:700; font-size:14px; color:#fff;">${b.truck_name}</div>
-          <div style="font-size:11px; color:var(--accent-light); font-weight:600;">${b.property_name}</div>
-          <div style="font-size:11px; color:var(--muted); margin-top:4px;">${b.visit_date} · ${b.time_slot || ''}</div>
-          <div style="margin-top:12px; display:flex; gap:6px;">
-            <button class="btn btn-danger btn-sm" style="width:100%;" onclick="deleteBooking(${b.id})">Delete</button>
+          <div style="margin-top:14px; display:flex; gap:8px;">
+            <button class="btn btn-secondary btn-sm" style="flex:1;" onclick="openEditBookingModal(${b.id})">Edit</button>
+            <button class="btn btn-danger btn-sm" style="flex:1;" onclick="cancelBooking(${b.id})">Cancel</button>
           </div>
         </div>
       `;
@@ -692,82 +821,171 @@ function renderManageVisits() {
   } else {
     const tbody = document.getElementById('manageListTbody');
     if (!filtered.length) {
-      tbody.innerHTML = '<tr><td colspan="5" style="text-align:center; color:var(--muted);">No visits found.</td></tr>';
+      tbody.innerHTML = '<tr><td colspan="5" style="text-align:center; color:var(--muted);">No scheduled visits found.</td></tr>';
       return;
     }
     tbody.innerHTML = filtered.map(b => `
       <tr>
-        <td><strong>${b.visit_date}</strong></td>
-        <td>${b.truck_name}</td>
-        <td>${b.property_name}</td>
-        <td>${b.time_slot || 'TBD'}</td>
-        <td><button class="btn btn-danger btn-sm" onclick="deleteBooking(${b.id})">Delete</button></td>
+        <td><strong>${b.booking_date}</strong></td>
+        <td>${escapeHtml(b.truck_name)} ${b.is_exception ? '<span class="pill pill-warning">Exception</span>' : ''}</td>
+        <td>${escapeHtml(b.property_name)}</td>
+        <td>${b.start_time} – ${b.end_time}</td>
+        <td style="display:flex; gap:6px;">
+          <button class="btn btn-secondary btn-sm" onclick="openEditBookingModal(${b.id})">Edit</button>
+          <button class="btn btn-danger btn-sm" onclick="cancelBooking(${b.id})">Cancel</button>
+        </td>
       </tr>
     `).join('');
   }
 }
 
-async function deleteBooking(id) {
-  if (!confirm('Are you sure you want to remove this scheduled visit?')) return;
-  await sb.from('bookings').delete().eq('id', id);
-  await loadData();
-  renderManageVisits();
+function openEditBookingModal(id) {
+  const b = allBookings.find(item => item.id === id);
+  if (!b) return;
+  document.getElementById('editBookingId').value = b.id;
+  document.getElementById('editTruckName').value = b.truck_name;
+  document.getElementById('editPropSelect').value = b.property_name;
+  document.getElementById('editDateInput').value = b.booking_date;
+  document.getElementById('editStartTime').value = b.start_time || '11:00 AM';
+  document.getElementById('editEndTime').value = b.end_time || '2:00 PM';
+  document.getElementById('editIsException').checked = Boolean(b.is_exception);
+  openModal('editBookingModal');
 }
 
-// ADD BOOKING WITH WARNINGS
-async function processNewBooking() {
-  const truckName = document.getElementById('addTruckSelect').value;
-  const propertyName = document.getElementById('addPropSelect').value;
-  const visitDate = document.getElementById('addDateInput').value;
-  const timeSlot = document.getElementById('addTimeInput').value.trim();
+async function saveEditedBooking() {
+  const id = Number(document.getElementById('editBookingId').value);
+  const propertyName = document.getElementById('editPropSelect').value;
+  const bookingDate = document.getElementById('editDateInput').value;
+  const startTime = document.getElementById('editStartTime').value;
+  const endTime = document.getElementById('editEndTime').value;
+  const isException = document.getElementById('editIsException').checked;
 
-  if (!visitDate || !timeSlot) return alert('Please enter both date and time frame.');
-
-  const conflict = allBookings.find(b => b.visit_date === visitDate && b.property_name === propertyName);
-  if (conflict) {
-    alert(`Conflict Error: ${conflict.truck_name} is already booked at ${propertyName} on ${visitDate}. Cannot proceed.`);
-    return;
+  if (!bookingDate) return alert('Please choose a valid date.');
+  if (TIME_OPTIONS.indexOf(startTime) >= TIME_OPTIONS.indexOf(endTime)) {
+    return alert('End time must be later than start time.');
   }
 
-  if (!bypassWeeklyWarning) {
-    const targetDt = new Date(visitDate + 'T00:00:00');
-    const day = targetDt.getDay();
-    const mon = new Date(targetDt); mon.setDate(targetDt.getDate() - (day === 0 ? 6 : day - 1));
-    const sun = new Date(mon); sun.setDate(mon.getDate() + 6);
+  const sameDayConflict = allBookings.find(b => b.id !== id && b.booking_date === bookingDate && b.property_name === propertyName);
+  if (sameDayConflict) {
+    return alert(`Conflict: ${sameDayConflict.truck_name} is already booked at ${propertyName} on ${bookingDate}.`);
+  }
 
-    const weekStart = mon.toISOString().split('T')[0];
-    const weekEnd = sun.toISOString().split('T')[0];
+  const { error } = await sb
+    .from('bookings')
+    .update({
+      property_name: propertyName,
+      booking_date: bookingDate,
+      start_time: startTime,
+      end_time: endTime,
+      is_exception: isException
+    })
+    .eq('id', id);
 
-    const weeklyExisting = allBookings.find(b => b.property_name === propertyName && b.visit_date >= weekStart && b.visit_date <= weekEnd);
+  if (error) return alert('Failed to update visit: ' + error.message);
 
-    if (weeklyExisting) {
-      const warnBox = document.getElementById('weeklyWarningBox');
-      const warnTxt = document.getElementById('weeklyWarningText');
-      warnTxt.innerHTML = `<strong>${weeklyExisting.truck_name}</strong> is already booked at <strong>${propertyName}</strong> on ${weeklyExisting.visit_date} (${weeklyExisting.time_slot || 'TBD'}).`;
-      warnBox.style.display = 'block';
+  closeModal('editBookingModal');
+  await loadData();
+}
 
+async function cancelBooking(id) {
+  if (!confirm('Cancel this visit? The date will reopen on the Vendor Booking Portal and restore their quota.')) return;
+  const { error } = await sb.from('bookings').update({ status: 'canceled' }).eq('id', id);
+  if (error) return alert('Error canceling visit: ' + error.message);
+  await loadData();
+}
+
+// ADD NEW BOOKING (ADMIN OVERRIDE & CADENCE CHECKS)
+function openAddBookingModal() {
+  resetBookingForm();
+  openModal('addBookingModal');
+}
+
+function getWeekBounds(dateStr) {
+  const [y, m, d] = dateStr.split('-').map(Number);
+  const dt = new Date(Date.UTC(y, m - 1, d));
+  const day = dt.getUTCDay();
+  const diffToMon = day === 0 ? -6 : 1 - day;
+  const mon = new Date(dt); mon.setUTCDate(dt.getUTCDate() + diffToMon);
+  const sun = new Date(mon); sun.setUTCDate(mon.getUTCDate() + 6);
+  return {
+    start: mon.toISOString().split('T')[0],
+    end: sun.toISOString().split('T')[0]
+  };
+}
+
+async function processNewBooking() {
+  const truckId = Number(document.getElementById('addTruckSelect').value);
+  const truckObj = allTrucks.find(t => t.id === truckId);
+  const propertyName = document.getElementById('addPropSelect').value;
+  const bookingDate = document.getElementById('addDateInput').value;
+  const startTime = document.getElementById('addStartTime').value;
+  const endTime = document.getElementById('addEndTime').value;
+  const isException = document.getElementById('addIsException').checked;
+
+  if (!truckObj) return alert('Please select a food truck.');
+  if (!bookingDate) return alert('Please choose a date.');
+  if (TIME_OPTIONS.indexOf(startTime) >= TIME_OPTIONS.indexOf(endTime)) {
+    return alert('End time must be later than start time.');
+  }
+
+  const exactConflict = allBookings.find(b => b.booking_date === bookingDate && b.property_name === propertyName);
+  if (exactConflict) {
+    return alert(`Conflict Error: ${exactConflict.truck_name} is already booked at ${propertyName} on ${bookingDate}.`);
+  }
+
+  if (!bypassWeeklyWarning && !isException) {
+    const warnings = [];
+    const quota = Number(truckObj.annual_quota) || 5;
+    const truckUsed = allBookings.filter(
+      b => (b.truck_id === truckObj.id || b.truck_name.toLowerCase() === truckObj.name.toLowerCase()) &&
+           b.booking_date.startsWith('2027') && !b.is_exception
+    ).length;
+
+    if (truckUsed >= quota) {
+      warnings.push(`${truckObj.name} has already used ${truckUsed}/${quota} standard visits for 2027.`);
+    }
+
+    if (propertyName === 'Northcreek') {
+      const { start, end } = getWeekBounds(bookingDate);
+      const weeklyExisting = allBookings.find(b => b.property_name === 'Northcreek' && b.booking_date >= start && b.booking_date <= end && !b.is_exception);
+      if (weeklyExisting) {
+        warnings.push(`${weeklyExisting.truck_name} is already booked at Northcreek that same week (${weeklyExisting.booking_date}).`);
+      }
+    } else {
+      const monthPrefix = bookingDate.slice(0, 7);
+      const monthlyExisting = allBookings.find(b => b.property_name === propertyName && b.booking_date.startsWith(monthPrefix) && !b.is_exception);
+      if (monthlyExisting) {
+        warnings.push(`${monthlyExisting.truck_name} is already booked at ${propertyName} in ${monthPrefix} (${monthlyExisting.booking_date}).`);
+      }
+    }
+
+    if (warnings.length) {
+      document.getElementById('weeklyWarningText').innerHTML = warnings.join('<br>');
+      document.getElementById('weeklyWarningBox').style.display = 'block';
       const submitBtn = document.getElementById('submitBookingBtn');
-      submitBtn.textContent = 'Confirm & Proceed Anyway';
+      submitBtn.textContent = 'Confirm & Book Anyway';
       submitBtn.classList.remove('btn-primary');
       submitBtn.classList.add('btn-warning');
-
       bypassWeeklyWarning = true;
       return;
     }
   }
 
-  const truckObj = allTrucks.find(t => t.name === truckName);
   const { error } = await sb.from('bookings').insert([{
-    truck_name: truckName,
+    truck_id: truckObj.id,
+    truck_name: truckObj.name,
     property_name: propertyName,
-    visit_date: visitDate,
-    time_slot: timeSlot,
-    menu_url: truckObj?.menu_url || ''
+    booking_date: bookingDate,
+    start_time: startTime,
+    end_time: endTime,
+    status: 'upcoming',
+    is_exception: isException
   }]);
 
-  if (error) alert('Error adding booking: ' + error.message);
-  else {
-    alert('Visit successfully booked!');
+  if (error) {
+    alert('Error adding booking: ' + error.message);
+  } else {
+    alert(`Visit scheduled for ${truckObj.name} at ${propertyName} on ${bookingDate}!`);
     closeModal('addBookingModal');
     resetBookingForm();
     await loadData();
@@ -776,7 +994,9 @@ async function processNewBooking() {
 
 function resetBookingForm() {
   document.getElementById('addDateInput').value = '';
-  document.getElementById('addTimeInput').value = '';
+  document.getElementById('addStartTime').value = '11:00 AM';
+  document.getElementById('addEndTime').value = '2:00 PM';
+  document.getElementById('addIsException').checked = false;
   document.getElementById('weeklyWarningBox').style.display = 'none';
   const submitBtn = document.getElementById('submitBookingBtn');
   submitBtn.textContent = 'Submit Booking';
@@ -785,11 +1005,18 @@ function resetBookingForm() {
   bypassWeeklyWarning = false;
 }
 
-// DIRECTORY
+// =========================================================
+// FOOD TRUCK DIRECTORY: RESET PIN, QUOTA, MENUS, ADD TRUCK
+// =========================================================
+function openDirectoryModal() {
+  renderDirectory();
+  openModal('truckDirectoryModal');
+}
+
 function switchDirectoryTab(t) {
   directoryTab = t;
-  document.getElementById('btnActiveTrucks').classList.toggle('btn-primary', t === 'active');
-  document.getElementById('btnArchivedTrucks').classList.toggle('btn-primary', t === 'archive');
+  document.getElementById('btnActiveTrucks').className = `btn btn-sm ${t === 'active' ? 'btn-primary' : 'btn-secondary'}`;
+  document.getElementById('btnArchivedTrucks').className = `btn btn-sm ${t === 'archive' ? 'btn-primary' : 'btn-secondary'}`;
   renderDirectory();
 }
 
@@ -802,37 +1029,194 @@ function renderDirectory() {
     return;
   }
 
-  tbody.innerHTML = filtered.map(t => `
-    <tr>
-      <td><strong>${t.name}</strong></td>
-      <td>${t.email || 'N/A'}</td>
-      <td>${t.phone || 'N/A'}</td>
-      <td>${t.menu_url ? `<a href="${t.menu_url}" target="_blank" style="color:var(--accent-light);">View Menu</a>` : 'None'}</td>
-      <td>
-        <button class="btn btn-secondary btn-sm" onclick="toggleArchiveTruck(${t.id}, ${!t.is_archived})">${t.is_archived ? 'Unarchive' : 'Archive'}</button>
-      </td>
-    </tr>
-  `).join('');
+  tbody.innerHTML = filtered.map(t => {
+    const used2027 = allBookings.filter(
+      b => (b.truck_id === t.id || b.truck_name.toLowerCase() === t.name.toLowerCase()) &&
+           b.booking_date.startsWith('2027') && !b.is_exception
+    ).length;
+    const quota = Number(t.annual_quota) || 5;
+    const hasPin = Boolean(t.pin_hash);
+
+    return `
+      <tr>
+        <td>
+          <strong style="font-size:13px; color:#fff;">${escapeHtml(t.name)}</strong><br>
+          <span style="font-size:11px; color:var(--muted);">${escapeHtml(t.email || 'No email')} · ${escapeHtml(t.phone || 'No phone')}</span>
+        </td>
+        <td>
+          <div style="font-size:11px; color:var(--muted); margin-bottom:5px;">Used: <strong style="color:#fff;">${used2027}</strong> of ${quota}</div>
+          <div class="quota-inline">
+            <input type="number" id="quotaInput_${t.id}" min="1" max="52" value="${quota}" title="Annual booking limit"/>
+            <button class="btn btn-success btn-sm" onclick="updateTruckQuota(${t.id})">Save</button>
+          </div>
+        </td>
+        <td>
+          ${hasPin
+            ? `<span class="pill pill-success" style="margin-bottom:6px;">PIN Active</span><br>
+               <button class="btn btn-warning btn-sm" onclick="resetVendorPin(${t.id}, '${escapeJs(t.name)}')">Reset PIN</button>`
+            : `<span class="pill pill-warning">No PIN Set</span><br>
+               <span style="font-size:10.5px; color:var(--muted);">Ready for vendor setup</span>`
+          }
+        </td>
+        <td>
+          ${t.menu_url
+            ? `<a href="${t.menu_url}" target="_blank" style="color:var(--accent-light); font-weight:700; display:inline-block; margin-bottom:6px;">View Menu ↗</a><br>`
+            : `<span style="color:var(--muted); display:inline-block; margin-bottom:6px;">No Menu</span><br>`}
+          <button class="btn btn-secondary btn-sm" onclick="triggerDirectoryMenuUpload(${t.id})">Upload Menu</button>
+        </td>
+        <td>
+          <button class="btn btn-secondary btn-sm" onclick="toggleArchiveTruck(${t.id}, ${!t.is_archived})">${t.is_archived ? 'Unarchive' : 'Archive'}</button>
+        </td>
+      </tr>
+    `;
+  }).join('');
+}
+
+async function resetVendorPin(truckId, truckName) {
+  if (!confirm(`Reset PIN for "${truckName}"?\n\nTheir current PIN will be cleared so they can set a brand-new PIN on the Vendor Booking Portal.`)) return;
+
+  const { error } = await sb.rpc('admin_reset_truck_pin', { p_truck_id: truckId });
+  if (error) {
+    alert('Failed to reset PIN: ' + error.message);
+    return;
+  }
+
+  alert(`PIN cleared for ${truckName}. Tell the vendor to select their truck and click "Add PIN".`);
+  await loadData();
+}
+
+async function updateTruckQuota(truckId) {
+  const input = document.getElementById(`quotaInput_${truckId}`);
+  const newQuota = parseInt(input.value, 10);
+  if (isNaN(newQuota) || newQuota < 1 || newQuota > 52) {
+    return alert('Please enter a valid annual quota between 1 and 52.');
+  }
+
+  const { error } = await sb
+    .from('food_trucks')
+    .update({ annual_quota: newQuota })
+    .eq('id', truckId);
+
+  if (error) {
+    alert('Error updating booking quota: ' + error.message);
+    return;
+  }
+
+  alert(`Annual booking limit updated to ${newQuota} visits/year!`);
+  await loadData();
+}
+
+function triggerDirectoryMenuUpload(truckId) {
+  pendingMenuUploadTruckId = truckId;
+  const fileInput = document.getElementById('directoryMenuFileInput');
+  fileInput.value = '';
+  fileInput.click();
+}
+
+async function uploadMenuFileToBucket(truckName, file) {
+  if (file.size > 10 * 1024 * 1024) {
+    throw new Error('Menu file must be 10 MB or smaller.');
+  }
+  const ext = (file.name.split('.').pop() || 'pdf').toLowerCase();
+  const safeSlug = truckName.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'truck';
+  const filePath = `${safeSlug}-${Date.now()}.${ext}`;
+
+  const { error: uploadError } = await sb.storage
+    .from(MENU_BUCKET)
+    .upload(filePath, file, { contentType: file.type, upsert: false });
+
+  if (uploadError) throw new Error('Menu upload failed: ' + uploadError.message);
+
+  const { data } = sb.storage.from(MENU_BUCKET).getPublicUrl(filePath);
+  return data?.publicUrl || '';
+}
+
+async function handleDirectoryMenuSelected(event) {
+  const file = event.target.files[0];
+  if (!file || !pendingMenuUploadTruckId) return;
+
+  const truck = allTrucks.find(t => t.id === pendingMenuUploadTruckId);
+  if (!truck) return;
+
+  try {
+    const menuUrl = await uploadMenuFileToBucket(truck.name, file);
+    const { error } = await sb
+      .from('food_trucks')
+      .update({ menu_url: menuUrl })
+      .eq('id', truck.id);
+
+    if (error) throw new Error(error.message);
+    alert(`Menu uploaded for ${truck.name}!`);
+    await loadData();
+  } catch (err) {
+    alert(err.message);
+  } finally {
+    pendingMenuUploadTruckId = null;
+  }
 }
 
 async function toggleArchiveTruck(id, archiveState) {
-  await sb.from('food_trucks').update({ is_archived: archiveState }).eq('id', id);
+  const { error } = await sb.from('food_trucks').update({ is_archived: archiveState }).eq('id', id);
+  if (error) return alert('Error updating archive status: ' + error.message);
   await loadData();
-  renderDirectory();
 }
 
-async function openAddDirectoryTruckModal() {
-  const name = prompt('Enter Food Truck Name:');
-  if (!name) return;
-  const email = prompt('Enter Contact Email (optional):') || '';
-  const phone = prompt('Enter Phone Number (optional):') || '';
+function openAddTruckModal() {
+  document.getElementById('newTruckName').value = '';
+  document.getElementById('newTruckEmail').value = '';
+  document.getElementById('newTruckPhone').value = '';
+  document.getElementById('newTruckQuota').value = '5';
+  document.getElementById('newTruckMenuFile').value = '';
+  openModal('addTruckModal');
+}
 
-  await sb.from('food_trucks').insert([{ name, email, phone }]);
-  await loadData();
-  renderDirectory();
+async function saveNewDirectoryTruck() {
+  const name = document.getElementById('newTruckName').value.trim();
+  const email = document.getElementById('newTruckEmail').value.trim();
+  const phone = document.getElementById('newTruckPhone').value.trim();
+  const quota = parseInt(document.getElementById('newTruckQuota').value, 10) || 5;
+  const menuFile = document.getElementById('newTruckMenuFile').files[0];
+
+  if (!name) return alert('Food truck name is required.');
+
+  const saveBtn = document.getElementById('saveNewTruckBtn');
+  saveBtn.disabled = true;
+  saveBtn.textContent = 'Saving...';
+
+  try {
+    let menuUrl = null;
+    if (menuFile) {
+      menuUrl = await uploadMenuFileToBucket(name, menuFile);
+    }
+
+    const { error } = await sb.from('food_trucks').insert([{
+      name,
+      email: email || null,
+      phone: phone || null,
+      annual_quota: quota,
+      menu_url: menuUrl,
+      is_archived: false
+    }]);
+
+    if (error) throw new Error(error.message);
+
+    closeModal('addTruckModal');
+    alert(`${name} added to the directory and Vendor Booking Portal!`);
+    await loadData();
+  } catch (err) {
+    alert('Failed to add food truck: ' + err.message);
+  } finally {
+    saveBtn.disabled = false;
+    saveBtn.textContent = 'Save Food Truck';
+  }
 }
 
 // CRM
+function openCrmModal() {
+  switchCrmTab('recs');
+  openModal('crmModal');
+}
+
 function switchCrmTab(t) {
   document.getElementById('tabRecs').classList.toggle('active', t === 'recs');
   document.getElementById('tabNotifs').classList.toggle('active', t === 'notifs');
@@ -854,8 +1238,8 @@ async function loadCrmRecs() {
 
   tbody.innerHTML = data.map(r => `
     <tr>
-      <td><strong>${r.truck_name}</strong><br><span style="font-size:10px; color:var(--muted);">${r.property_name}</span></td>
-      <td>${r.user_name}<br><span style="font-size:10px; color:var(--muted);">${r.user_email}</span></td>
+      <td><strong>${escapeHtml(r.truck_name)}</strong><br><span style="font-size:10px; color:var(--muted);">${escapeHtml(r.property_name)}</span></td>
+      <td>${escapeHtml(r.user_name)}<br><span style="font-size:10px; color:var(--muted);">${escapeHtml(r.user_email)}</span></td>
       <td>${r.truck_link && r.truck_link !== 'N/A' ? `<a href="${r.truck_link}" target="_blank" style="color:var(--accent-light);">Link</a>` : 'None'}</td>
       <td>
         <select id="status_${r.id}">
@@ -867,7 +1251,7 @@ async function loadCrmRecs() {
           <option value="Uninterested" ${r.status==='Uninterested'?'selected':''}>Uninterested</option>
         </select>
       </td>
-      <td><textarea id="notes_${r.id}">${r.notes || ''}</textarea></td>
+      <td><textarea id="notes_${r.id}">${escapeHtml(r.notes || '')}</textarea></td>
       <td><button class="btn btn-primary btn-sm" onclick="saveRecCrm(${r.id})">Save</button></td>
     </tr>
   `).join('');
@@ -892,10 +1276,10 @@ async function loadCrmNotifs() {
 
   tbody.innerHTML = data.map(n => `
     <tr>
-      <td><strong>${n.full_name}</strong></td>
-      <td>${n.email}</td>
-      <td>${n.company || 'N/A'}</td>
-      <td>${n.property_name}</td>
+      <td><strong>${escapeHtml(n.full_name)}</strong></td>
+      <td>${escapeHtml(n.email)}</td>
+      <td>${escapeHtml(n.company || 'N/A')}</td>
+      <td>${escapeHtml(n.property_name)}</td>
       <td>
         <select onchange="updateNotifStatus(${n.id}, this.value)">
           <option value="To Add" ${n.status==='To Add'?'selected':''}>To Add</option>
@@ -910,10 +1294,22 @@ async function updateNotifStatus(id, status) {
   await sb.from('notifications').update({ status }).eq('id', id);
 }
 
-// Event Listeners for enter key on login inputs
+// Helpers
+function escapeHtml(str) {
+  return String(str ?? '').replace(/[&<>"']/g, (m) => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+  }[m]));
+}
+
+function escapeJs(str) {
+  return String(str ?? '').replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+}
+
+// Event Listeners
 document.getElementById('loginEmail').addEventListener('keydown', (e) => { if(e.key === 'Enter') handleLogin(); });
 document.getElementById('loginPassword').addEventListener('keydown', (e) => { if(e.key === 'Enter') handleLogin(); });
 
+populateTimeDropdowns();
 checkUser();
 </script>
 </body>
